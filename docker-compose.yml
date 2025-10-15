@@ -1,0 +1,10 @@
+services:
+  nginx:
+    image: nginx:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./conf.d:/etc/nginx/conf.d
+      - ./html:/usr/share/nginx/html
+      - ./certs:/etc/letsencrypt
+      - /opt/wordpress:/var/www/html
